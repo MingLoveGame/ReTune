@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "latune"
+version = "0.1.0"
+description = "LaTune: low-cost automatic file-system tuning with dual LLMs, CEM, and one-shot selection."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.7"]
+reports = ["beautifulsoup4>=4.12"]
+ssh = ["paramiko>=3.4"]
+llm = ["xinference>=0.14"]
+bo = ["smac>=2.0", "ConfigSpace>=0.7"]
+rl = ["torch>=2.0"]
+all = [
+  "beautifulsoup4>=4.12",
+  "ConfigSpace>=0.7",
+  "matplotlib>=3.7",
+  "paramiko>=3.4",
+  "smac>=2.0",
+  "torch>=2.0",
+  "xinference>=0.14",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

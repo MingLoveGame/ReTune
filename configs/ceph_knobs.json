@@ -1,0 +1,83 @@
+{
+    "osd_op_num_threads_per_shard_ssd": {
+      "min_value": 1,
+      "max_value": 64,
+      "default_value": 2,
+      "type": "int",
+      "Can update at runtime": false,
+      "best_value" : 0,
+      "value" : 2
+    },
+    "bluestore_cache_size_ssd": {
+      "min_value": 100000000,
+      "max_value": 30000000000,
+      "default_value": 3221225472,
+      "type": "size",
+      "Can update at runtime": true,
+      "best_value" : 0,
+      "value" : 3221225472
+    },
+    "bdev_aio_max_queue_depth": {
+      "min_value": 128,
+      "max_value": 2045,
+      "default_value": 1024,
+      "type": "int",
+      "Can update at runtime": true,
+      "best_value" : 0,
+      "value": 1024
+    },
+    "bluefs_alloc_size": {
+      "min_value": 524288,
+      "max_value": 1572864,
+      "default_value": 1048576,
+      "type": "int",
+      "Can update at runtime": true,
+      "best_value" : 0,
+      "value": 1048576
+    },
+    "objecter_tick_interval": {
+      "min_value": 0.0,
+      "max_value": 15.0,
+      "default_value": 5.0,
+      "type": "float",
+      "Can update at runtime": true,
+      "best_value" : 0,
+      "value": 5.0
+    },
+    "ms_async_op_threads": {
+      "min_value": 1,
+      "max_value": 5,
+      "default_value": 3,
+      "type": "uint",
+      "Can update at runtime": true,
+      "best_value" : 0,
+      "value": 3
+    },
+    "osd_op_num_shards_ssd": {
+      "min_value": 1,
+      "max_value": 64,
+      "default_value": 8,
+      "type": "int",
+      "Can update at runtime": false,
+      "best_value" : 0,
+      "value": 8
+    },
+    "bluestore_throttle_bytes": {
+      "min_value": 67108864,
+      "max_value": 67108864000,
+      "default_value": 67108864,
+      "type": "size",
+      "Can update at runtime": true,
+      "best_value" : 0,
+      "value": 67108864
+    },
+    "osd_memory_target" : {
+      "min_value":1073741824,
+      "max_value":107374182400,
+      "default_value":4294967296,
+      "type":"size",
+      "Can update at runtime": true,
+      "best_value" : 0,
+      "value" : 4294967296
+    }
+  }

@@ -1,0 +1,67 @@
+{
+  "threshold": 0.85,
+  "feature_scales": [1024.0, 1.0, 1.0, 64.0],
+  "feature_weights": [1.0, 1.0, 1.0, 1.0],
+  "samples": [
+    {
+      "workload": {
+        "io_size_kb": 16,
+        "read_ratio": 0.0,
+        "randomness": 0.0,
+        "concurrency": 32
+      },
+      "goal": "throughput",
+      "configuration": {
+        "osd_op_num_threads_per_shard_ssd": 8,
+        "bluestore_cache_size_ssd": 8589934592,
+        "bdev_aio_max_queue_depth": 1536,
+        "bluefs_alloc_size": 1048576,
+        "objecter_tick_interval": 3.0,
+        "ms_async_op_threads": 4,
+        "osd_op_num_shards_ssd": 16
+      },
+      "score": 2.36,
+      "performance": {
+        "throughput_gain": 2.36
+      },
+      "theta": {
+        "mean": [],
+        "covariance": []
+      },
+      "metadata": {
+        "scenario": "small sequential write",
+        "source": "paper Table 7 style workload"
+      }
+    },
+    {
+      "workload": {
+        "io_size_kb": 1024,
+        "read_ratio": 1.0,
+        "randomness": 1.0,
+        "concurrency": 64
+      },
+      "goal": "throughput",
+      "configuration": {
+        "osd_op_num_threads_per_shard_ssd": 4,
+        "bluestore_cache_size_ssd": 6442450944,
+        "bdev_aio_max_queue_depth": 1024,
+        "bluefs_alloc_size": 1048576,
+        "objecter_tick_interval": 5.0,
+        "ms_async_op_threads": 3,
+        "osd_op_num_shards_ssd": 8
+      },
+      "score": 1.17,
+      "performance": {
+        "throughput_gain": 1.17
+      },
+      "theta": {
+        "mean": [],
+        "covariance": []
+      },
+      "metadata": {
+        "scenario": "large random read",
+        "source": "paper Table 7 style workload"
+      }
+    }
+  ]
+}

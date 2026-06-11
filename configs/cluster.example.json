@@ -1,0 +1,16 @@
+{
+  "ceph": {
+    "pool": "testpool",
+    "osd_ids": [6, 7, 8],
+    "ses_command": "sudo /path/to/ses_zzj -s AI -f /path/to/config_AI_PERF002.xml -m 50G",
+    "ses_report_path": "/path/to/SESReport_AI.html"
+  },
+  "icfs": {
+    "ses_command": "sudo /path/to/ses_zzj -s AI -f /path/to/config_AI_all-icfs.xml -m 50G",
+    "ses_report_path": "/path/to/SESReport_AI.html",
+    "restart_commands": [
+      "sudo systemctl restart icfs-oss@0.service"
+    ]
+  }
+}
+

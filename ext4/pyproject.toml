@@ -1,0 +1,28 @@
+[project]
+name = "ext4-workload-tuning"
+version = "0.1.0"
+description = "CEM-based ext4 parameter tuning for Filebench, MySQL, MongoDB, Neo4j, and RocksDB workloads."
+requires-python = ">=3.10"
+dependencies = [
+  "matplotlib",
+  "neo4j",
+  "numpy",
+  "pymongo",
+]
+
+[project.optional-dependencies]
+dev = [
+  "black>=24.0",
+  "ruff>=0.5",
+]
+
+[tool.black]
+line-length = 120
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

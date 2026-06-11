@@ -1,0 +1,242 @@
+{
+    "_comment": "Shared ext4 tunable parameter search space",
+    "_host": "host0",
+    "_os": "Ubuntu 24.04.4 LTS",
+    "_kernel": "6.8.0-106-generic",
+    "_device": "${DEVICE}",
+    "_mount_point": "${MOUNT_POINT}",
+    "_collected_at": "2026-04-04T06:38:07+00:00",
+    "parameters": [
+        {
+            "key": "block_size",
+            "name": "Block Size",
+            "phase": "formatting",
+            "default": 4096,
+            "current": 4096,
+            "unit": "bytes",
+            "candidates": [
+                1024,
+                2048,
+                4096
+            ],
+            "set_command": "mkfs.ext4 -b {value} ${DEVICE}"
+        },
+        {
+            "key": "inode_size",
+            "name": "Inode Size",
+            "phase": "formatting",
+            "default": 256,
+            "current": 256,
+            "unit": "bytes",
+            "candidates": [
+                128,
+                256,
+                512,
+                1024
+            ],
+            "constraint": "inode_size < block_size",
+            "set_command": "mkfs.ext4 -I {value} ${DEVICE}"
+        },
+        {
+            "key": "flex_block_group",
+            "name": "Flex Block Group",
+            "phase": "formatting",
+            "default": 16,
+            "current": 16,
+            "unit": "blocks",
+            "candidates": [
+                1,
+                2,
+                4,
+                8,
+                16,
+                32
+            ],
+            "set_command": "mkfs.ext4 -G {value} ${DEVICE}"
+        },
+        {
+            "key": "journal_option",
+            "name": "Journal Option",
+            "phase": "mount",
+            "default": "data=ordered",
+            "current": "data=ordered",
+            "candidates": [
+                "data=ordered",
+                "data=writeback",
+                "data=journal"
+            ],
+            "set_command": "mount -o data={value} ${DEVICE} ${MOUNT_POINT}"
+        },
+        {
+            "key": "atime_option",
+            "name": "Atime Option",
+            "phase": "mount",
+            "default": "relatime",
+            "current": "noatime",
+            "candidates": [
+                "relatime",
+                "noatime",
+                "strictatime"
+            ],
+            "set_command": "mount -o {value} ${DEVICE} ${MOUNT_POINT}"
+        },
+        {
+            "key": "barrier",
+            "name": "Write Barrier",
+            "phase": "mount",
+            "default": "barrier=1",
+            "current": "barrier=1",
+            "candidates": [
+                "barrier=1",
+                "barrier=0"
+            ],
+            "set_command": "mount -o {value} ${DEVICE} ${MOUNT_POINT}"
+        },
+        {
+            "key": "io_scheduler",
+            "name": "I/O Scheduler",
+            "phase": "runtime",
+            "default": "none",
+            "current": "none",
+            "candidates": [
+                "none",
+                "mq-deadline",
+                "bfq"
+            ],
+            "set_command": "echo {value} | sudo tee ${SCHEDULER_PATH}"
+        },
+        {
+            "key": "commit_interval",
+            "name": "Commit Interval",
+            "phase": "mount",
+            "default": 5,
+            "current": 5,
+            "unit": "seconds",
+            "candidates": [
+                1,
+                2,
+                3,
+                5,
+                8,
+                10,
+                15,
+                20,
+                25,
+                30,
+                45,
+                60,
+                90,
+                120
+            ],
+            "set_command": "mount -o commit={value} ${DEVICE} ${MOUNT_POINT}"
+        },
+        {
+            "key": "readahead",
+            "name": "Readahead",
+            "phase": "runtime",
+            "default": 128,
+            "current": 128,
+            "unit": "KB",
+            "candidates": [
+                64,
+                128,
+                256,
+                512,
+                1024,
+                2048,
+                4096
+            ],
+            "set_command": "echo {value} | sudo tee ${READAHEAD_PATH}"
+        },
+        {
+            "key": "dirty_background_ratio",
+            "name": "Dirty Background Ratio",
+            "phase": "runtime",
+            "default": 10,
+            "current": 10,
+            "unit": "percentage",
+            "candidates": [
+                1,
+                5,
+                10,
+                15,
+                20,
+                25,
+                30,
+                35,
+                40
+            ],
+            "constraint": "dirty_background_ratio < dirty_ratio",
+            "set_command": "echo {value} | sudo tee ${DIRTY_BACKGROUND_RATIO_PATH}"
+        },
+        {
+            "key": "dirty_ratio",
+            "name": "Dirty Ratio",
+            "phase": "runtime",
+            "default": 20,
+            "current": 20,
+            "unit": "percentage",
+            "candidates": [
+                20,
+                30,
+                40,
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "set_command": "echo {value} | sudo tee ${DIRTY_RATIO_PATH}"
+        },
+        {
+            "key": "dirty_writeback_centisecs",
+            "name": "Dirty Writeback Interval",
+            "phase": "runtime",
+            "default": 500,
+            "current": 500,
+            "unit": "centiseconds",
+            "candidates": [
+                100,
+                200,
+                500,
+                1000,
+                1500,
+                2000
+            ],
+            "set_command": "echo {value} | sudo tee ${DIRTY_WRITEBACK_CENTISECS_PATH}"
+        },
+        {
+            "key": "dirty_expire_centisecs",
+            "name": "Dirty Expire Interval",
+            "phase": "runtime",
+            "default": 3000,
+            "current": 3000,
+            "unit": "centiseconds",
+            "candidates": [
+                500,
+                1000,
+                3000,
+                5000,
+                10000
+            ],
+            "set_command": "echo {value} | sudo tee ${DIRTY_EXPIRE_CENTISECS_PATH}"
+        },
+        {
+            "key": "vfs_cache_pressure",
+            "name": "VFS Cache Pressure",
+            "phase": "runtime",
+            "default": 100,
+            "current": 100,
+            "unit": "ratio",
+            "candidates": [
+                50,
+                75,
+                100,
+                150,
+                200,
+                300
+            ],
+            "set_command": "echo {value} | sudo tee ${VFS_CACHE_PRESSURE_PATH}"
+        }
+    ]
+}

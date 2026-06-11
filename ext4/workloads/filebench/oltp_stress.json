@@ -1,0 +1,20 @@
+{
+    "_description": "OLTP write-stress workload for ext4 tuning: random small IO + frequent sync pressure",
+    "workload": {
+        "profile": "oltp",
+        "dir": "${FILEBENCH_WORKDIR}",
+        "eventrate": 0,
+        "runtime": 60,
+        "iosize": "8k",
+        "nshadows": 128,
+        "ndbwriters": 16,
+        "usermode": 100000,
+        "filesize": "512m",
+        "memperthread": "1m",
+        "workingset": 0,
+        "logfilesize": "512m",
+        "nfiles": 64,
+        "nlogfiles": 2,
+        "directio": 0
+    }
+}

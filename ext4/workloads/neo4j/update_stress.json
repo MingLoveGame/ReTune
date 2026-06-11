@@ -1,0 +1,30 @@
+{
+  "_description": "Neo4j ext4 tuning stable search: server-side subtransactions with worker-partitioned account updates",
+  "_comment": "参考 RocksDB/Filebench 的稳定搜索思路：固定 60s 时间窗、可控 prepare、将图/索引尽量留在 page cache，把 ext4 信号集中到事务提交和 tx log 路径，同时降低 Python/Bolt 噪声与锁冲突",
+  "workload": {
+    "neo4j_bin": "",
+    "neo4j_home": "${NEO4J_HOME}",
+    "base_conf_dir": "${NEO4J_BASE_CONF_DIR}",
+    "service_name": "neo4j",
+    "bolt_uri": "bolt://127.0.0.1:7687",
+    "database": "neo4j",
+    "auth_enabled": 0,
+    "username": "neo4j",
+    "password": "neo4j",
+    "heap_initial_size": "4G",
+    "heap_max_size": "4G",
+    "pagecache_size": "8G",
+    "prepare_accounts": 500000,
+    "prepare_batch_size": 10000,
+    "account_pad_bytes": 128,
+    "threads": 8,
+    "driver_max_connection_pool_size": 16,
+    "benchmark_controller_mode": "current",
+    "benchmark_duration_secs": 60,
+    "benchmark_total_ops": 0,
+    "benchmark_batch_size": 2000,
+    "benchmark_subtx_rows": 5,
+    "event_payload_bytes": 256,
+    "benchmark_mode": "update_accounts_partitioned_subtx"
+  }
+}

@@ -1,0 +1,26 @@
+{
+    "_description": "RocksDB tuning-stress (fast search): keep write pressure but reduce prepare cost",
+    "_comment": "对标 MySQL/Filebench 的调优搜索负载：优先保证每轮评估时间可控，同时保留 ext4 写路径信号",
+    "workload": {
+        "db_bench_bin": "",
+        "db_dir": "${ROCKSDB_WORKDIR}",
+        "prepare_benchmarks": "fillseq",
+        "run_benchmarks": "readwhilewriting",
+        "num": 1200000,
+        "threads": 16,
+        "duration": 60,
+        "key_size": 16,
+        "value_size": 1024,
+        "cache_size": 268435456,
+        "block_size": 4096,
+        "write_buffer_size": 33554432,
+        "max_background_jobs": 8,
+        "compression_type": "none",
+        "statistics": 1,
+        "histogram": 1,
+        "sync": 0,
+        "disable_wal": 0,
+        "use_direct_reads": 0,
+        "use_direct_io_for_flush_and_compaction": 0
+    }
+}

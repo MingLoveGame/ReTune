@@ -1,0 +1,38 @@
+# Copy this file to ./ext4_env and edit it for the target host.
+# The real ./ext4_env file is intentionally ignored by git.
+
+DEVICE="/dev/sdg1"
+BLOCK_DEVICE="sdg"
+MOUNT_POINT="/mnt/ssd_exp"
+
+SCHEDULER_PATH="/sys/block/sdg/queue/scheduler"
+READAHEAD_PATH="/sys/block/sdg/queue/read_ahead_kb"
+NR_REQUESTS_PATH="/sys/block/sdg/queue/nr_requests"
+DROP_CACHES_PATH="/proc/sys/vm/drop_caches"
+
+DIRTY_BACKGROUND_RATIO_PATH="/proc/sys/vm/dirty_background_ratio"
+DIRTY_RATIO_PATH="/proc/sys/vm/dirty_ratio"
+DIRTY_WRITEBACK_CENTISECS_PATH="/proc/sys/vm/dirty_writeback_centisecs"
+DIRTY_EXPIRE_CENTISECS_PATH="/proc/sys/vm/dirty_expire_centisecs"
+VFS_CACHE_PRESSURE_PATH="/proc/sys/vm/vfs_cache_pressure"
+
+FILEBENCH_WORKDIR="${MOUNT_POINT}/filebench"
+MYSQL_DATADIR="${MOUNT_POINT}/mysql"
+MONGODB_WORKDIR="${MOUNT_POINT}/mongodb"
+NEO4J_WORKDIR="${MOUNT_POINT}/neo4j"
+ROCKSDB_WORKDIR="${MOUNT_POINT}/rocksdb"
+NEO4J_HOME="/var/lib/neo4j"
+NEO4J_BASE_CONF_DIR="/etc/neo4j"
+
+MYSQL_SOCK="/var/run/mysqld/mysqld.sock"
+MYSQL_USER="root"
+MYSQL_DB="test"
+MYSQL_SERVICE="mysql"
+MYSQL_TUNE_CNF="/etc/mysql/mysql.conf.d/zz-ext4-tune.cnf"
+MYSQL_MEMORY_MAX="16G"
+MYSQL_BUFFER_POOL_SIZE="4G"
+MYSQL_BUFFER_POOL_INSTANCES=8
+MYSQL_LOG_BUFFER_SIZE="64M"
+
+# Keep this non-empty unless you understand the deletion risk in controllers.
+SAFETY_MOUNT_KEYWORD="ssd_exp"

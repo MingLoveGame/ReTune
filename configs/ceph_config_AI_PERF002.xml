@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Sanitized SES-style benchmark template for LaTune Ceph experiments.
+  Replace all ${...} placeholders with values from your own test cluster.
+-->
+<config>
+  <global>
+    <output path="${SES_OUTPUT_DIR}"/>
+  </global>
+
+  <environment>
+    <hosts>
+      <host ip="${MASTER_IP}" username="${SSH_USER}" password="${SSH_PASSWORD}" protocol="ssh" role="master_host">
+        <parameter name="description">Ceph benchmark controller</parameter>
+      </host>
+      <host ip="${SLAVE_1_IP}" username="${SSH_USER}" password="${SSH_PASSWORD}" protocol="ssh" role="slave1_host"/>
+      <host ip="${SLAVE_2_IP}" username="${SSH_USER}" password="${SSH_PASSWORD}" protocol="ssh" role="slave2_host"/>
+    </hosts>
+    <storage>
+      <parameter name="system_type">ceph</parameter>
+      <parameter name="pool">${CEPH_POOL}</parameter>
+    </storage>
+  </environment>
+
+  <workload id="PERF_002">
+    <parameter name="description">Bandwidth-oriented AI storage workload</parameter>
+    <parameter name="io_size">${IO_SIZE}</parameter>
+    <parameter name="read_ratio">${READ_RATIO}</parameter>
+    <parameter name="concurrency">${CONCURRENCY}</parameter>
+    <parameter name="runtime">${RUNTIME_SECONDS}</parameter>
+  </workload>
+</config>
+

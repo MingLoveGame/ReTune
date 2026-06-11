@@ -1,0 +1,4 @@
+matplotlib
+neo4j
+numpy
+pymongo

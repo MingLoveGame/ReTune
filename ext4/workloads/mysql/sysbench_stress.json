@@ -1,0 +1,21 @@
+{
+    "_description": "面向 ext4 调优搜索的 MySQL sysbench 负载：扩大工作集并强化写压力，尽量让 ext4 路径而不是 InnoDB 缓存主导结果",
+    "_comment": "目标是在当前 MySQL MemoryMax=16G / innodb_buffer_pool_size=4G 的前提下，让 working set 明显超过 buffer pool，同时控制单次评估时长",
+    "workload": {
+        "threads": 96,
+        "time": 120,
+        "tables": 16,
+        "table_size": 1000000,
+        "rand_type": "uniform",
+        "db_ps_mode": "disable",
+        "point_selects": 0,
+        "simple_ranges": 0,
+        "sum_ranges": 0,
+        "order_ranges": 0,
+        "distinct_ranges": 0,
+        "index_updates": 16,
+        "non_index_updates": 16,
+        "delete_inserts": 4,
+        "skip_trx": "off"
+    }
+}

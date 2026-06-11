@@ -1,0 +1,30 @@
+{
+  "_description": "MongoDB ext4 tuning stable search: fixed 60s durable bulk updates on partitioned documents",
+  "_comment": "参考 Neo4j/RocksDB 的稳定搜索思路：固定时间窗、可控 prepare、把 ext4 信号集中到 journal + durable write acknowledgement 路径，同时避免单文档事务把 Python/driver 噪声放大",
+  "workload": {
+    "mongod_bin": "",
+    "mongo_uri": "mongodb://127.0.0.1:27017/?directConnection=true&retryWrites=false",
+    "service_name": "mongod",
+    "bind_ip": "127.0.0.1",
+    "port": 27017,
+    "db_path": "${MONGODB_WORKDIR}/data",
+    "log_path": "${MONGODB_WORKDIR}/log/mongod.log",
+    "pid_path": "${MONGODB_WORKDIR}/run/mongod.pid",
+    "db_name": "bench",
+    "collection_name": "accounts",
+    "auth_enabled": 0,
+    "username": "",
+    "password": "",
+    "wired_tiger_cache_size_gb": 4,
+    "prepare_docs": 500000,
+    "prepare_batch_size": 10000,
+    "doc_pad_bytes": 128,
+    "threads": 8,
+    "driver_max_connection_pool_size": 32,
+    "benchmark_duration_secs": 60,
+    "benchmark_total_ops": 0,
+    "benchmark_batch_size": 10,
+    "update_payload_bytes": 256,
+    "benchmark_mode": "update_docs_partitioned_journal"
+  }
+}
